@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Code secret</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #message {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Entre le code secret 🔐</h1>
+
+  <input type="text" id="codeInput" placeholder="Ton code ici">
+  <button onclick="verifierCode()">Valider</button>
+
+  <div id="message"></div>
+
+  <script>
+    function verifierCode() {
+      const bonCode = "1234"; // ← change ici ton code secret
+      const codeEntre = document.getElementById("codeInput").value;
+      const message = document.getElementById("message");
+
+      if (codeEntre === bonCode) {
+        message.textContent = "🎉 Bravo ! Code correct !";
+        message.style.color = "green";
+      } else {
+        message.textContent = "❌ Mauvais code...";
+        message.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
